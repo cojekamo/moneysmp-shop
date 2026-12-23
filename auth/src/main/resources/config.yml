@@ -1,0 +1,13 @@
+# MoneySMPAuth 1.0.0
+# AuthMeReloaded performs all registration and password validation.
+# This plugin only displays a title prompt until AuthMe reports the player authenticated.
+display:
+  enabled: true
+  register-title: '&a/register &f[password] [password]'
+  register-subtitle: '&7Create your MoneySMP account'
+  login-title: '&a/login &f[password]'
+  login-subtitle: '&7Log in to continue'
+  # How often the prompt is refreshed, in server ticks (20 ticks = 1 second).
+  refresh-ticks: 20
+  stay-ticks: 50
+  fade-out-ticks: 5
