@@ -150,7 +150,11 @@ public final class MoneySMPShop extends JavaPlugin implements Listener {
         String key = hand.getType().name(); String path = "categories." + category + ".items." + key;
         if (getConfig().contains(path)) throw new IllegalArgumentException("That material is already in this category; edit or remove it first");
         int slot = nextProductSlot(category);
-        getConfig().set(path + ".material", key); getConfig().set(path + ".name", hand.hasItemMeta() && hand.getItemMeta().hasDisplayName() ? hand.getItemMeta().getDisplayName() : "&f" + key.replace('_', ' '));
+        ItemMeta handMeta = hand.getItemMeta();
+        Component heldDisplayName = handMeta == null ? null : handMeta.displayName();
+        String displayName = heldDisplayName == null ? "&f" + key.replace('_', ' ') : LEGACY.serialize(heldDisplayName);
+        getConfig().set(path + ".material", key);
+        getConfig().set(path + ".name", displayName);
         getConfig().set(path + ".description", "&7Shop item."); getConfig().set(path + ".price", price); getConfig().set(path + ".amount", amount);
         getConfig().set(path + ".slot", slot); saveConfig(); sender.sendMessage(msg("admin-success"));
     }
