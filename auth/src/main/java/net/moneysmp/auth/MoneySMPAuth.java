@@ -85,6 +85,10 @@ public final class MoneySMPAuth extends JavaPlugin implements Listener {
 
     private void updatePrompt(Player player) {
         if (!player.isOnline()) return;
+        if (!getConfig().getBoolean("display.enabled", true)) {
+            if (nextPromptAt.remove(player.getUniqueId()) != null) player.resetTitle();
+            return;
+        }
         try {
             Object api = getApi();
             if (api == null) return;
