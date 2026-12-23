@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'net.moneysmp'
-version = '1.1.1'
+version = '1.1.2'
 
 repositories {
     mavenCentral()
@@ -14,10 +14,21 @@ repositories {
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:26.2.build.+'
     compileOnly('com.github.MilkBowl:VaultAPI:1.7') {
-        // Paper supplies the Bukkit API. VaultAPI's old transitive Bukkit 1.13
-        // dependency conflicts with Paper's 26.2 Bukkit capability.
         exclude group: 'org.bukkit', module: 'bukkit'
     }
+}
+
+sourceSets {
+    auth {
+        java.srcDir 'auth/src/main/java'
+        resources.srcDir 'auth/src/main/resources'
+        compileClasspath += sourceSets.main.compileClasspath
+    }
+}
+
+configurations {
+    authImplementation.extendsFrom implementation
+    authCompileOnly.extendsFrom compileOnly
 }
 
 java {
@@ -29,4 +40,14 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = 25
+}
+
+tasks.register('authJar', Jar) {
+    archiveBaseName = 'MoneySMPAuth'
+    archiveVersion = '1.0.0'
+    from sourceSets.auth.output
+}
+
+tasks.named('build') {
+    dependsOn tasks.named('authJar')
 }
