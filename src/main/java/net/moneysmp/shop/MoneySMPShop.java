@@ -27,6 +27,7 @@ import java.util.*;
 public final class MoneySMPShop extends JavaPlugin implements Listener {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
     private Economy economy;
+    private final Map<UUID, Long> lastPurchaseAt = new HashMap<>();
     private NamespacedKey actionKey;
     private NamespacedKey categoryKey;
     private NamespacedKey itemKey;
@@ -330,37 +331,100 @@ public final class MoneySMPShop extends JavaPlugin implements Listener {
     private void purchase(Player p, String category, String item, int amount) {
         String path = "categories." + category + ".items." + item;
         if (!getConfig().contains(path)) { p.closeInventory(); return; }
-        double unit = getConfig().getDouble(path + ".price", -1), min = getConfig().getDouble("settings.minimum-price", 100);
+        double unit = getConfig().getDouble(path + ".price", -1);
+        double min = Math.max(100.0, getConfig().getDouble("settings.minimum-price", 100));
         if (!Double.isFinite(unit) || unit < min) { p.sendMessage(msg("invalid-price")); return; }
         if (!hasEconomy()) { p.sendMessage(msg("no-economy")); return; }
+
+        String worldName = p.getWorld().getName();
+        String worldPath = "settings.purchase.worlds." + worldName;
+        long cooldown = Math.max(0L, getConfig().getLong(worldPath + ".cooldown-millis",
+                getConfig().getLong("settings.purchase.cooldown-millis", 750L)));
+        long now = System.currentTimeMillis();
+        long previous = lastPurchaseAt.getOrDefault(p.getUniqueId(), 0L);
+        long remaining = cooldown - (now - previous);
+        if (previous > 0L && remaining > 0L) {
+            p.sendMessage(msg("purchase-cooldown").replaceText(b -> b.matchLiteral("%seconds%")
+                    .replacement(String.format(Locale.US, "%.1f", remaining / 1000.0))));
+            return;
+        }
+
         Material mat = Material.matchMaterial(getConfig().getString(path + ".material", item));
         if (mat == null || !mat.isItem()) { p.sendMessage(msg("invalid-price")); return; }
         final int quantity = Math.max(1, Math.min(Math.min(64, mat.getMaxStackSize()), amount));
         double total = unit * quantity;
-        if (!Double.isFinite(total) || total <= 0 || !economy.has(p, total)) { p.sendMessage(msg("insufficient-funds")); return; }
-        ItemStack reward = new ItemStack(mat, quantity);
-        // Simulate insertion into a temporary inventory; never modify the player's items during the check.
-        Inventory simulation = Bukkit.createInventory(null, 36);
-        ItemStack[] storage = p.getInventory().getStorageContents();
-        for (int i = 0; i < Math.min(storage.length, simulation.getSize()); i++) simulation.setItem(i, storage[i] == null ? null : storage[i].clone());
-        if (!simulation.addItem(reward.clone()).isEmpty()) {
-            p.sendMessage(color("&cYour inventory is full.")); return;
+        if (!Double.isFinite(total) || total <= 0 || !economy.has(p, total)) {
+            p.sendMessage(msg("insufficient-funds")); return;
         }
+
+        boolean overfill = isOverfillEnabled(p);
+        ItemStack reward = new ItemStack(mat, quantity);
+        if (!overfill) {
+            Inventory simulation = Bukkit.createInventory(null, 36);
+            ItemStack[] storage = p.getInventory().getStorageContents();
+            for (int i = 0; i < Math.min(storage.length, simulation.getSize()); i++) {
+                simulation.setItem(i, storage[i] == null ? null : storage[i].clone());
+            }
+            if (!simulation.addItem(reward.clone()).isEmpty()) {
+                p.sendMessage(color("&cYour inventory is full.")); return;
+            }
+        }
+
         var response = economy.withdrawPlayer(p, total);
         if (!response.transactionSuccess()) { p.sendMessage(msg("insufficient-funds")); return; }
+
         ItemStack[] beforeDelivery = p.getInventory().getStorageContents();
-        Map<Integer, ItemStack> failed = p.getInventory().addItem(reward);
-        if (!failed.isEmpty()) {
+        List<org.bukkit.entity.Item> droppedItems = new ArrayList<>();
+        try {
+            Map<Integer, ItemStack> overflow = p.getInventory().addItem(reward);
+            if (!overflow.isEmpty()) {
+                if (!overfill) {
+                    p.getInventory().setStorageContents(beforeDelivery);
+                    var refund = economy.depositPlayer(p, total);
+                    if (!refund.transactionSuccess()) {
+                        getLogger().severe("Could not refund " + total + " to " + p.getName() + " after failed item delivery.");
+                        p.sendMessage(color("&cPurchase delivery failed and refund failed. Contact an administrator."));
+                    } else {
+                        p.sendMessage(color("&cYour inventory is full. Your money was refunded."));
+                    }
+                    return;
+                }
+                for (ItemStack stack : overflow.values()) {
+                    if (stack != null && !stack.getType().isAir() && stack.getAmount() > 0) {
+                        droppedItems.add(p.getWorld().dropItemNaturally(p.getLocation(), stack));
+                    }
+                }
+            }
+        } catch (RuntimeException deliveryError) {
+            for (org.bukkit.entity.Item dropped : droppedItems) dropped.remove();
             p.getInventory().setStorageContents(beforeDelivery);
             var refund = economy.depositPlayer(p, total);
-            if (!refund.transactionSuccess()) getLogger().severe("Could not refund " + total + " to " + p.getName() + " after failed item delivery.");
+            getLogger().severe("Item delivery failed for " + p.getName() + ": " + deliveryError.getMessage());
             p.sendMessage(color(refund.transactionSuccess()
-                    ? "&cPurchase cancelled because your inventory is full. Your money was refunded."
-                    : "&cPurchase delivery failed and the automatic refund also failed. Contact an administrator immediately."));
+                    ? "&cPurchase failed. Your money was refunded."
+                    : "&cPurchase and refund failed. Contact an administrator immediately."));
             return;
         }
-        p.sendMessage(msg("purchase-success").replaceText(b -> b.matchLiteral("%amount%").replacement(String.valueOf(quantity))).replaceText(b -> b.matchLiteral("%item%").replacement(item.replace('_', ' '))).replaceText(b -> b.matchLiteral("%currency%").replacement(getConfig().getString("settings.currency-symbol", "$"))).replaceText(b -> b.matchLiteral("%price%").replacement(format(total))));
+
+        lastPurchaseAt.put(p.getUniqueId(), now);
+        p.sendMessage(msg("purchase-success")
+                .replaceText(b -> b.matchLiteral("%amount%").replacement(String.valueOf(quantity)))
+                .replaceText(b -> b.matchLiteral("%item%").replacement(item.replace('_', ' ')))
+                .replaceText(b -> b.matchLiteral("%currency%").replacement(getConfig().getString("settings.currency-symbol", "$")))
+                .replaceText(b -> b.matchLiteral("%price%").replacement(format(total))));
+        if (!droppedItems.isEmpty()) {
+            p.sendMessage(msg("overflow-dropped").replaceText(b -> b.matchLiteral("%amount%")
+                    .replacement(String.valueOf(droppedItems.stream().mapToInt(drop -> drop.getItemStack().getAmount()).sum()))));
+        }
         openCategory(p, category, 0);
+    }
+
+    private boolean isOverfillEnabled(Player player) {
+        String world = player.getWorld().getName();
+        String worldPath = "settings.purchase.worlds." + world + ".overfill";
+        if (getConfig().contains(worldPath)) return getConfig().getBoolean(worldPath);
+        if (getConfig().getStringList("settings.purchase.overfill.disabled-worlds").contains(world)) return false;
+        return getConfig().getBoolean("settings.purchase.overfill.enabled", true);
     }
 
     private void validateConfiguredItems() {
