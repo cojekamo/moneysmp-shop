@@ -1,0 +1,12 @@
+name: MoneySMPShop
+version: ${version}
+main: net.moneysmp.shop.MoneySMPShop
+api-version: '26.2'
+softdepend: [Vault]
+commands:
+  shop:
+    description: Opens the MoneySMP shop
+    usage: /shop
+permissions:
+  moneysmp.shop:
+    default: true

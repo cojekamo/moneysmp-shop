@@ -1,0 +1,136 @@
+# MoneySMPShop - initial layout transcribed only from the supplied screenshots.
+# GUI slots are numbered 0-26, left-to-right, top-to-bottom.
+menu:
+  title: "SHOP"
+  size: 27
+  background:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  categories:
+    building_blocks:
+      slot: 10
+      material: GOLD_BLOCK
+      title: "BUILDING BLOCKS"
+      description: "Browse building blocks"
+    redstone:
+      slot: 11
+      material: REDSTONE_BLOCK
+      title: "REDSTONE"
+      description: ""
+    armor:
+      slot: 12
+      material: DIAMOND_CHESTPLATE
+      title: "ARMOR"
+      description: ""
+    special:
+      slot: 13
+      material: TOTEM_OF_UNDYING
+      title: "SPECIAL"
+      description: ""
+    food:
+      slot: 14
+      material: COOKED_BEEF
+      title: "FOOD"
+      description: ""
+    blocks:
+      slot: 15
+      material: STONE
+      title: "BLOCKS"
+      description: ""
+    ores:
+      slot: 22
+      material: REDSTONE
+      title: "ORES"
+      description: ""
+
+categories:
+  building_blocks:
+    title: "SHOP » BUILDING BLOCKS"
+    size: 27
+    # Product slots visible in the reference image; only confirmed positions are populated.
+    items:
+      polished_diorite:
+        slot: 10
+        material: POLISHED_DIORITE
+        name: "POLISHED DIORITE"
+        description: ""
+        price: 500
+        amount: 1
+      cobblestone:
+        slot: 11
+        material: COBBLESTONE
+        name: "COBBLESTONE"
+        description: ""
+        price: 0
+        amount: 1
+      diorite:
+        slot: 12
+        material: DIORITE
+        name: "DIORITE"
+        description: ""
+        price: 0
+        amount: 1
+      stone:
+        slot: 13
+        material: STONE
+        name: "STONE"
+        description: ""
+        price: 0
+        amount: 1
+      andesite:
+        slot: 14
+        material: ANDESITE
+        name: "ANDESITE"
+        description: ""
+        price: 0
+        amount: 1
+      granite:
+        slot: 15
+        material: GRANITE
+        name: "GRANITE"
+        description: ""
+        price: 0
+        amount: 1
+      polished_granite:
+        slot: 16
+        material: POLISHED_GRANITE
+        name: "POLISHED GRANITE"
+        description: ""
+        price: 0
+        amount: 1
+      polished_andesite:
+        slot: 19
+        material: POLISHED_ANDESITE
+        name: "POLISHED ANDESITE"
+        description: ""
+        price: 0
+        amount: 1
+      granite_block:
+        slot: 20
+        material: GRANITE
+        name: "GRANITE"
+        description: ""
+        price: 0
+        amount: 1
+      diorite_block:
+        slot: 21
+        material: DIORITE
+        name: "DIORITE"
+        description: ""
+        price: 0
+        amount: 1
+      andesite_block:
+        slot: 22
+        material: ANDESITE
+        name: "ANDESITE"
+        description: ""
+        price: 0
+        amount: 1
+    pagination:
+      previous-slot: -1 # Not visible in the supplied screenshots; configure after reference is provided.
+      next-slot: -1
+      previous-material: ARROW
+      next-material: ARROW
+      previous-name: "Previous Page"
+      next-name: "Next Page"
