@@ -22,14 +22,15 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - name: Unpack project source
-        run: unzip -q MoneySMPShop-source.zip
+      - name: Restore Java source
+        run: |
+          mkdir -p src/main/java/net/moneysmp/shop
+          gzip -dc MoneySMPShop.java.gz > src/main/java/net/moneysmp/shop/MoneySMPShop.java
       - name: Build plugin
-        working-directory: moneysmp-shop-v2
         run: gradle --no-daemon clean build
       - name: Upload plugin JAR
         uses: actions/upload-artifact@v4
         with:
           name: MoneySMPShop-1.1.1
-          path: moneysmp-shop-v2/build/libs/MoneySMPShop-1.1.1.jar
+          path: build/libs/MoneySMPShop-1.1.1.jar
           if-no-files-found: error
