@@ -1,136 +1,410 @@
-# MoneySMPShop - initial layout transcribed only from the supplied screenshots.
-# GUI slots are numbered 0-26, left-to-right, top-to-bottom.
+# Slots are numbered left to right, top to bottom, starting at 0.
+# Category items are written as MATERIAL: price. A price of 0 means NOT FOR SALE.
+# Each page holds 14 items; extra items move to the next page automatically.
+# Glass used in empty slots. Any pane works, e.g. GRAY_STAINED_GLASS_PANE to change.
+filler: BLACK_STAINED_GLASS_PANE
 menu:
-  title: "SHOP"
+  title: "&8ꜱʜᴏᴘ"
   size: 27
-  background:
-    enabled: true
-    material: BLACK_STAINED_GLASS_PANE
-    name: " "
   categories:
-    building_blocks:
+    end:
       slot: 10
-      material: GOLD_BLOCK
-      title: "BUILDING BLOCKS"
-      description: "Browse building blocks"
-    redstone:
+      material: END_STONE
+      title: "&f&lEND"
+      description:
+        - "Browse end"
+        - "items."
+    nether:
       slot: 11
-      material: REDSTONE_BLOCK
-      title: "REDSTONE"
-      description: ""
-    armor:
+      material: NETHERRACK
+      title: "&f&lNETHER"
+      description:
+        - "Browse nether"
+        - "items."
+    gear:
       slot: 12
       material: DIAMOND_CHESTPLATE
-      title: "ARMOR"
-      description: ""
+      title: "&f&lGEAR"
+      description:
+        - "Browse gear."
     special:
       slot: 13
       material: TOTEM_OF_UNDYING
-      title: "SPECIAL"
-      description: ""
+      title: "&f&lPVP"
+      description:
+        - "Browse PvP"
+        - "items."
     food:
       slot: 14
       material: COOKED_BEEF
-      title: "FOOD"
-      description: ""
-    blocks:
+      title: "&f&lFOOD"
+      description:
+        - "Browse food."
+    building_blocks:
       slot: 15
-      material: STONE
-      title: "BLOCKS"
-      description: ""
-    ores:
+      material: SMOOTH_STONE
+      title: "&f&lBUILDING BLOCKS"
+      description:
+        - "Browse building"
+        - "blocks."
+    redstone:
       slot: 22
       material: REDSTONE
-      title: "ORES"
-      description: ""
+      title: "&f&lREDSTONE"
+      description:
+        - "Browse redstone"
+        - "items."
+
+buying:
+  # Worlds where a full inventory blocks the purchase instead of dropping items.
+  no-drop-worlds:
+    - Spawn
+  # Shortest gap between two purchases. 20 ticks = 1 second, so 2 = up to 10 per second.
+  cooldown-ticks: 2
+  # Elsewhere, stop buying once this many dropped stacks are within 8 blocks.
+  max-nearby-drops: 100
+
+navigation:
+  back-slot: 31
+  back-material: BARRIER
+  back-name: "&c&lBACK"
+  previous-slot: 30
+  next-slot: 32
 
 categories:
   building_blocks:
-    title: "SHOP » BUILDING BLOCKS"
-    size: 27
-    # Product slots visible in the reference image; only confirmed positions are populated.
+    title: "&8ꜱʜᴏᴘ » &f&lBUILDING BLOCKS"
+    size: 36
     items:
-      polished_diorite:
-        slot: 10
-        material: POLISHED_DIORITE
-        name: "POLISHED DIORITE"
-        description: ""
-        price: 500
-        amount: 1
-      cobblestone:
-        slot: 11
-        material: COBBLESTONE
-        name: "COBBLESTONE"
-        description: ""
-        price: 0
-        amount: 1
-      diorite:
-        slot: 12
-        material: DIORITE
-        name: "DIORITE"
-        description: ""
-        price: 0
-        amount: 1
-      stone:
-        slot: 13
-        material: STONE
-        name: "STONE"
-        description: ""
-        price: 0
-        amount: 1
-      andesite:
-        slot: 14
-        material: ANDESITE
-        name: "ANDESITE"
-        description: ""
-        price: 0
-        amount: 1
-      granite:
-        slot: 15
-        material: GRANITE
-        name: "GRANITE"
-        description: ""
-        price: 0
-        amount: 1
-      polished_granite:
-        slot: 16
-        material: POLISHED_GRANITE
-        name: "POLISHED GRANITE"
-        description: ""
-        price: 0
-        amount: 1
-      polished_andesite:
-        slot: 19
-        material: POLISHED_ANDESITE
-        name: "POLISHED ANDESITE"
-        description: ""
-        price: 0
-        amount: 1
-      granite_block:
-        slot: 20
-        material: GRANITE
-        name: "GRANITE"
-        description: ""
-        price: 0
-        amount: 1
-      diorite_block:
-        slot: 21
-        material: DIORITE
-        name: "DIORITE"
-        description: ""
-        price: 0
-        amount: 1
-      andesite_block:
-        slot: 22
-        material: ANDESITE
-        name: "ANDESITE"
-        description: ""
-        price: 0
-        amount: 1
-    pagination:
-      previous-slot: -1 # Not visible in the supplied screenshots; configure after reference is provided.
-      next-slot: -1
-      previous-material: ARROW
-      next-material: ARROW
-      previous-name: "Previous Page"
-      next-name: "Next Page"
+      STONE: 500
+      COBBLESTONE: 500
+      SMOOTH_STONE: 500
+      STONE_BRICKS: 500
+      MOSSY_COBBLESTONE: 500
+      MOSSY_STONE_BRICKS: 500
+      CRACKED_STONE_BRICKS: 500
+      ANDESITE: 500
+      POLISHED_ANDESITE: 500
+      DIORITE: 500
+      POLISHED_DIORITE: 500
+      GRANITE: 500
+      POLISHED_GRANITE: 500
+      CHISELED_STONE_BRICKS: 500
+      DEEPSLATE: 500
+      COBBLED_DEEPSLATE: 500
+      TUFF: 500
+      CALCITE: 500
+      SANDSTONE: 500
+      BRICKS: 500
+      OAK_LOG: 1000
+      SPRUCE_LOG: 1000
+      BIRCH_LOG: 1000
+      GLASS: 1000
+      DEEPSLATE_BRICKS: 500
+      DEEPSLATE_TILES: 500
+      POLISHED_DEEPSLATE: 500
+      CHISELED_DEEPSLATE: 500
+      CRACKED_DEEPSLATE_BRICKS: 500
+      CRACKED_DEEPSLATE_TILES: 500
+      POLISHED_TUFF: 500
+      TUFF_BRICKS: 500
+      CHISELED_TUFF: 500
+      DRIPSTONE_BLOCK: 500
+      SMOOTH_SANDSTONE: 500
+      CUT_SANDSTONE: 500
+      RED_SANDSTONE: 500
+      SMOOTH_RED_SANDSTONE: 500
+      CUT_RED_SANDSTONE: 500
+      MUD_BRICKS: 500
+      PACKED_MUD: 500
+      DIRT: 500
+      GRASS_BLOCK: 500
+      SAND: 500
+      RED_SAND: 500
+      GRAVEL: 500
+      MOSS_BLOCK: 1000
+      MOSS_CARPET: 1000
+      PALE_MOSS_BLOCK: 1000
+      MOSSY_COBBLESTONE_SLAB: 1000
+      MOSSY_COBBLESTONE_STAIRS: 1000
+      MOSSY_COBBLESTONE_WALL: 1000
+      MOSSY_STONE_BRICK_SLAB: 1000
+      MOSSY_STONE_BRICK_STAIRS: 1000
+      MOSSY_STONE_BRICK_WALL: 1000
+      BLACKSTONE: 1000
+      POLISHED_BLACKSTONE: 1000
+      POLISHED_BLACKSTONE_BRICKS: 1000
+      CRACKED_POLISHED_BLACKSTONE_BRICKS: 1000
+      CHISELED_POLISHED_BLACKSTONE: 1000
+      BASALT: 1000
+      POLISHED_BASALT: 1000
+      SMOOTH_BASALT: 1000
+      GILDED_BLACKSTONE: 25000
+      OCHRE_FROGLIGHT: 25000
+      VERDANT_FROGLIGHT: 25000
+      PEARLESCENT_FROGLIGHT: 25000
+      SEA_LANTERN: 25000
+      GLOWSTONE: 25000
+      SHROOMLIGHT: 25000
+      BLUE_ICE: 100000
+      PACKED_ICE: 5000
+      ICE: 5000
+      SNOW_BLOCK: 5000
+      QUARTZ_BLOCK: 5000
+      SMOOTH_QUARTZ: 5000
+      QUARTZ_BRICKS: 5000
+      QUARTZ_PILLAR: 5000
+      CHISELED_QUARTZ_BLOCK: 5000
+      PRISMARINE: 5000
+      PRISMARINE_BRICKS: 5000
+      DARK_PRISMARINE: 5000
+      AMETHYST_BLOCK: 5000
+      COPPER_BLOCK: 5000
+      CUT_COPPER: 5000
+      OXIDIZED_COPPER: 5000
+      OXIDIZED_CUT_COPPER: 5000
+      TINTED_GLASS: 1000
+      WHITE_STAINED_GLASS: 1000
+      LIGHT_GRAY_STAINED_GLASS: 1000
+      GRAY_STAINED_GLASS: 1000
+      BLACK_STAINED_GLASS: 1000
+      BROWN_STAINED_GLASS: 1000
+      RED_STAINED_GLASS: 1000
+      ORANGE_STAINED_GLASS: 1000
+      YELLOW_STAINED_GLASS: 1000
+      LIME_STAINED_GLASS: 1000
+      GREEN_STAINED_GLASS: 1000
+      CYAN_STAINED_GLASS: 1000
+      LIGHT_BLUE_STAINED_GLASS: 1000
+      BLUE_STAINED_GLASS: 1000
+      PURPLE_STAINED_GLASS: 1000
+      MAGENTA_STAINED_GLASS: 1000
+      PINK_STAINED_GLASS: 1000
+      WHITE_CONCRETE: 1000
+      LIGHT_GRAY_CONCRETE: 1000
+      GRAY_CONCRETE: 1000
+      BLACK_CONCRETE: 1000
+      BROWN_CONCRETE: 1000
+      RED_CONCRETE: 1000
+      ORANGE_CONCRETE: 1000
+      YELLOW_CONCRETE: 1000
+      LIME_CONCRETE: 1000
+      GREEN_CONCRETE: 1000
+      CYAN_CONCRETE: 1000
+      LIGHT_BLUE_CONCRETE: 1000
+      BLUE_CONCRETE: 1000
+      PURPLE_CONCRETE: 1000
+      MAGENTA_CONCRETE: 1000
+      PINK_CONCRETE: 1000
+      TERRACOTTA: 1000
+      WHITE_TERRACOTTA: 1000
+      LIGHT_GRAY_TERRACOTTA: 1000
+      GRAY_TERRACOTTA: 1000
+      BLACK_TERRACOTTA: 1000
+      BROWN_TERRACOTTA: 1000
+      RED_TERRACOTTA: 1000
+      ORANGE_TERRACOTTA: 1000
+      YELLOW_TERRACOTTA: 1000
+      LIME_TERRACOTTA: 1000
+      GREEN_TERRACOTTA: 1000
+      CYAN_TERRACOTTA: 1000
+      LIGHT_BLUE_TERRACOTTA: 1000
+      BLUE_TERRACOTTA: 1000
+      PURPLE_TERRACOTTA: 1000
+      MAGENTA_TERRACOTTA: 1000
+      PINK_TERRACOTTA: 1000
+      WHITE_WOOL: 1000
+      LIGHT_GRAY_WOOL: 1000
+      GRAY_WOOL: 1000
+      BLACK_WOOL: 1000
+      BROWN_WOOL: 1000
+      RED_WOOL: 1000
+      ORANGE_WOOL: 1000
+      YELLOW_WOOL: 1000
+      LIME_WOOL: 1000
+      GREEN_WOOL: 1000
+      CYAN_WOOL: 1000
+      LIGHT_BLUE_WOOL: 1000
+      BLUE_WOOL: 1000
+      PURPLE_WOOL: 1000
+      MAGENTA_WOOL: 1000
+      PINK_WOOL: 1000
+      JUNGLE_LOG: 1000
+      ACACIA_LOG: 1000
+      DARK_OAK_LOG: 1000
+      MANGROVE_LOG: 1000
+      CHERRY_LOG: 1000
+      PALE_OAK_LOG: 1000
+      OAK_PLANKS: 1000
+      SPRUCE_PLANKS: 1000
+      BIRCH_PLANKS: 1000
+      JUNGLE_PLANKS: 1000
+      ACACIA_PLANKS: 1000
+      DARK_OAK_PLANKS: 1000
+      MANGROVE_PLANKS: 1000
+      CHERRY_PLANKS: 1000
+      PALE_OAK_PLANKS: 1000
+      CRIMSON_PLANKS: 1000
+      WARPED_PLANKS: 1000
+      BAMBOO_BLOCK: 1000
+      BAMBOO_PLANKS: 1000
+      BAMBOO_MOSAIC: 1000
+      OAK_LEAVES: 1000
+      SPRUCE_LEAVES: 1000
+      BIRCH_LEAVES: 1000
+      JUNGLE_LEAVES: 1000
+      ACACIA_LEAVES: 1000
+      DARK_OAK_LEAVES: 1000
+      MANGROVE_LEAVES: 1000
+      CHERRY_LEAVES: 1000
+      PALE_OAK_LEAVES: 1000
+      STONE_BRICK_STAIRS: 1000
+      STONE_BRICK_SLAB: 1000
+      STONE_BRICK_WALL: 1000
+      COBBLESTONE_STAIRS: 1000
+      COBBLESTONE_SLAB: 1000
+      COBBLESTONE_WALL: 1000
+      BRICK_STAIRS: 1000
+      BRICK_SLAB: 1000
+      BRICK_WALL: 1000
+      SMOOTH_STONE_SLAB: 1000
+      ANDESITE_WALL: 1000
+      DIORITE_WALL: 1000
+      GRANITE_WALL: 1000
+      QUARTZ_STAIRS: 1000
+  end:
+    title: "&8ꜱʜᴏᴘ » &f&lEND"
+    size: 36
+    items:
+      END_STONE: 500
+      END_STONE_BRICKS: 1000
+      PURPUR_BLOCK: 5000
+      PURPUR_PILLAR: 5000
+      END_ROD: 25000
+      CHORUS_FRUIT: 25000
+      CHORUS_FLOWER: 100000
+      POPPED_CHORUS_FRUIT: 25000
+      ENDER_PEARL: 100000
+      ENDER_CHEST: 100000
+      SHULKER_SHELL: 25000000
+      SHULKER_BOX: 60000000
+      DRAGON_BREATH: 2000000
+      END_STONE_BRICK_STAIRS: 25000
+  nether:
+    title: "&8ꜱʜᴏᴘ » &f&lNETHER"
+    size: 36
+    items:
+      NETHERRACK: 500
+      NETHER_BRICKS: 1000
+      SOUL_SAND: 1000
+      SOUL_SOIL: 1000
+      GLOWSTONE: 25000
+      MAGMA_BLOCK: 5000
+      BASALT: 1000
+      BLACKSTONE: 1000
+      CRIMSON_STEM: 5000
+      WARPED_STEM: 5000
+      QUARTZ: 25000
+      NETHER_WART: 25000
+      BLAZE_ROD: 100000
+      GHAST_TEAR: 500000
+      MAGMA_CREAM: 100000
+      NETHER_WART_BLOCK: 5000
+      SHROOMLIGHT: 25000
+      CRYING_OBSIDIAN: 100000
+      RED_NETHER_BRICKS: 5000
+      CHISELED_NETHER_BRICKS: 5000
+      CRACKED_NETHER_BRICKS: 5000
+      NETHER_BRICK_FENCE: 5000
+      CRIMSON_NYLIUM: 5000
+      WARPED_NYLIUM: 5000
+      WARPED_WART_BLOCK: 5000
+      CRIMSON_FUNGUS: 5000
+      WARPED_FUNGUS: 5000
+      WEEPING_VINES: 5000
+  gear:
+    title: "&8ꜱʜᴏᴘ » &f&lGEAR"
+    size: 36
+    items:
+      DIAMOND_HELMET: 10000000
+      DIAMOND_CHESTPLATE: 15000000
+      DIAMOND_LEGGINGS: 15000000
+      DIAMOND_BOOTS: 10000000
+      DIAMOND_SWORD: 10000000
+      DIAMOND_PICKAXE: 10000000
+      DIAMOND_AXE: 10000000
+      DIAMOND_SHOVEL: 2000000
+      DIAMOND_HOE: 2000000
+      BOW: 500000
+      CROSSBOW: 500000
+      ARROW: 5000
+      SHIELD: 500000
+      FISHING_ROD: 100000
+  special:
+    title: "&8ꜱʜᴏᴘ » &f&lPVP"
+    size: 36
+    items:
+      TOTEM_OF_UNDYING: 189000
+      END_CRYSTAL: 500000
+      OBSIDIAN: 100000
+      ENDER_PEARL: 100000
+      GOLDEN_APPLE: 50000
+      ENCHANTED_GOLDEN_APPLE: 3000000
+      EXPERIENCE_BOTTLE: 500000
+      RESPAWN_ANCHOR: 2000000
+      GLOWSTONE: 25000
+      WIND_CHARGE: 500000
+      COBWEB: 100000
+      TNT: 100000
+      SPECTRAL_ARROW: 5000
+      ENDER_EYE: 500000
+  food:
+    title: "&8ꜱʜᴏᴘ » &f&lFOOD"
+    size: 36
+    items:
+      COOKED_BEEF: 5000
+      COOKED_PORKCHOP: 5000
+      COOKED_CHICKEN: 5000
+      COOKED_MUTTON: 5000
+      COOKED_SALMON: 5000
+      COOKED_COD: 5000
+      BREAD: 1000
+      BAKED_POTATO: 1000
+      APPLE: 1000
+      MELON_SLICE: 1000
+      SWEET_BERRIES: 1000
+      PUMPKIN_PIE: 5000
+      CAKE: 25000
+      COOKED_RABBIT: 5000
+  redstone:
+    title: "&8ꜱʜᴏᴘ » &f&lREDSTONE"
+    size: 36
+    items:
+      REDSTONE: 5000
+      REDSTONE_TORCH: 5000
+      REDSTONE_BLOCK: 25000
+      REPEATER: 25000
+      COMPARATOR: 25000
+      PISTON: 25000
+      STICKY_PISTON: 100000
+      OBSERVER: 100000
+      HOPPER: 100000
+      DROPPER: 25000
+      DISPENSER: 100000
+      LEVER: 5000
+      STONE_BUTTON: 5000
+      TARGET: 25000
+      REDSTONE_LAMP: 25000
+      SLIME_BLOCK: 100000
+      HONEY_BLOCK: 100000
+      NOTE_BLOCK: 25000
+      DAYLIGHT_DETECTOR: 25000
+      TRIPWIRE_HOOK: 25000
+      TRAPPED_CHEST: 25000
+      RAIL: 25000
+      POWERED_RAIL: 25000
+      DETECTOR_RAIL: 25000
+      ACTIVATOR_RAIL: 25000
+      LIGHTNING_ROD: 25000
+      CRAFTER: 25000
+      COPPER_BULB: 25000

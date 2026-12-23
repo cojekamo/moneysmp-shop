@@ -7,6 +7,7 @@ commands:
   shop:
     description: Opens the MoneySMP shop
     usage: /shop
+    permission: moneysmp.shop
 permissions:
   moneysmp.shop:
     default: true
