@@ -5,6 +5,24 @@
 settings:
   economy-required: true
   minimum-price: 100.0
+  purchase:
+    # Minimum time between successful purchases by the same player.
+    # Per-world values below override this value.
+    cooldown-millis: 750
+    overfill:
+      enabled: true
+      # These worlds always reject overflow drops unless explicitly overridden below.
+      disabled-worlds: [spawn]
+    worlds:
+      spawn:
+        overfill: false
+        cooldown-millis: 750
+      Donut:
+        overfill: true
+      Donut_nether:
+        overfill: true
+      Donut_the_end:
+        overfill: true
   currency-symbol: '$'
   main-title: '&8SHOP'
   main-size: 27
@@ -60,6 +78,8 @@ settings:
     purchase-hint: '&eClick to purchase'
     insufficient-funds: '&cYou do not have enough money.'
     purchase-success: '&aPurchased &f%amount%x %item% &afor &f%currency%%price%&a.'
+    purchase-cooldown: '&cPlease wait %seconds%s before buying again.'
+    overflow-dropped: '&e%amount% item(s) did not fit and were dropped beside you.'
     no-economy: '&cThe server economy is unavailable. Please contact an administrator.'
     invalid-price: '&cThis item has an invalid price and cannot be purchased.'
     admin-no-permission: '&cYou do not have permission.'
