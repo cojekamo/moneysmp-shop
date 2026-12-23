@@ -1,0 +1,16 @@
+name: MoneySMPShop
+version: 1.1.1
+main: net.moneysmp.shop.MoneySMPShop
+api-version: '26.2'
+softdepend: [Vault]
+commands:
+  shop:
+    description: Opens the MoneySMP shop or manages it as an admin.
+    usage: /shop [addcategory|removecategory|additem|removeitem|edit|reload]
+permissions:
+  moneysmp.shop.use:
+    description: Allows using the shop.
+    default: true
+  moneysmp.shop.admin:
+    description: Allows editing the shop.
+    default: op
