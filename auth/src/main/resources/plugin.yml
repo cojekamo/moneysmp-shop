@@ -1,0 +1,5 @@
+name: MoneySMPAuth
+version: 1.0.0
+main: net.moneysmp.auth.MoneySMPAuth
+api-version: '26.2'
+depend: [AuthMe]
