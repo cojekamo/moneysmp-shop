@@ -1,0 +1,175 @@
+# MoneySMPShop 1.1.1
+# All categories, products, prices, slots, names, descriptions and menu text are editable here.
+# Every product must have a price of at least $100.
+# Economy is provided exclusively by Vault. This plugin never stores player balances.
+settings:
+  economy-required: true
+  minimum-price: 100.0
+  currency-symbol: '$'
+  main-title: '&8SHOP'
+  main-size: 27
+  category-size: 27
+  background:
+    enabled: true
+    material: BLACK_STAINED_GLASS_PANE
+    name: ' '
+  main-menu:
+    categories:
+      building_blocks: { material: GOLD_BLOCK, slot: 10 }
+      redstone:        { material: REDSTONE_BLOCK, slot: 11 }
+      armor:           { material: DIAMOND_CHESTPLATE, slot: 12 }
+      special:         { material: TOTEM_OF_UNDYING, slot: 13 }
+      food:            { material: COOKED_BEEF, slot: 14 }
+      blocks:          { material: STONE, slot: 15 }
+      ores:            { material: REDSTONE, slot: 22 }
+  category-menu:
+    title-format: '&8SHOP &7» &f&l%category%'
+    previous-slot: 18
+    next-slot: 26
+    previous-material: ARROW
+    next-material: ARROW
+    previous-name: '&aPrevious page'
+    next-name: '&aNext page'
+    product-slots: [10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25]
+  purchase-menu:
+    title: '&8CONFIRM PURCHASE'
+    size: 27
+    item-slot: 13
+    add-amounts: [1, 8, 16, 64]
+    add-slots: [14, 15, 16, 17]
+    remove-amounts: [1, 8, 16, 64]
+    remove-slots: [12, 11, 10, 9]
+    add-material: LIME_STAINED_GLASS_PANE
+    remove-material: RED_STAINED_GLASS_PANE
+    add-name: '&aAdd ''%amount%'''
+    remove-name: '&cRemove ''%amount%'''
+    confirm-slot: 23
+    cancel-slot: 21
+    confirm-material: LIME_SHULKER_BOX
+    cancel-material: RED_SHULKER_BOX
+    confirm-name: '&a&lPURCHASE'
+    cancel-name: '&c&lCANCEL'
+    confirm-lore:
+      - '&7Total: &a%price%'
+      - '&eClick to purchase'
+    cancel-lore:
+      - '&7Return to the shop'
+  text:
+    price-lore: '&aPrice: %currency%%price%'
+    description-label: '&7Description:'
+    purchase-hint: '&eClick to purchase'
+    insufficient-funds: '&cYou do not have enough money.'
+    purchase-success: '&aPurchased &f%amount%x %item% &afor &f%currency%%price%&a.'
+    no-economy: '&cThe server economy is unavailable. Please contact an administrator.'
+    invalid-price: '&cThis item has an invalid price and cannot be purchased.'
+    admin-no-permission: '&cYou do not have permission.'
+    admin-usage: '&cUsage: %usage%'
+    admin-success: '&aShop configuration updated.'
+    admin-error: '&cCould not update the shop: %error%'
+
+categories:
+  building_blocks:
+    display-name: 'BUILDING BLOCKS'
+    icon: GOLD_BLOCK
+    description: '&7Building and decoration blocks.'
+    items:
+      POLISHED_DIORITE:
+        material: POLISHED_DIORITE
+        name: '&fPOLISHED DIORITE'
+        description: '&7A polished building block.'
+        price: 500
+        amount: 1
+        slot: 10
+      STONE_BRICKS:
+        material: STONE_BRICKS
+        name: '&fSTONE BRICKS'
+        description: '&7Classic building block.'
+        price: 250
+        amount: 1
+        slot: 11
+      BRICKS:
+        material: BRICKS
+        name: '&fBRICKS'
+        description: '&7A brick building block.'
+        price: 250
+        amount: 1
+        slot: 12
+  redstone:
+    display-name: 'REDSTONE'
+    icon: REDSTONE_BLOCK
+    description: '&7Redstone components.'
+    items:
+      REDSTONE:
+        material: REDSTONE
+        name: '&fREDSTONE'
+        description: '&7Redstone dust.'
+        price: 150
+        amount: 1
+        slot: 10
+      REDSTONE_BLOCK:
+        material: REDSTONE_BLOCK
+        name: '&fREDSTONE BLOCK'
+        description: '&7Compressed redstone.'
+        price: 500
+        amount: 1
+        slot: 11
+  armor:
+    display-name: 'ARMOR'
+    icon: DIAMOND_CHESTPLATE
+    description: '&7Armor and equipment.'
+    items:
+      DIAMOND_CHESTPLATE:
+        material: DIAMOND_CHESTPLATE
+        name: '&fDIAMOND CHESTPLATE'
+        description: '&7Diamond armor.'
+        price: 25000
+        amount: 1
+        slot: 10
+  special:
+    display-name: 'SPECIAL ITEMS'
+    icon: TOTEM_OF_UNDYING
+    description: '&7Special items.'
+    items:
+      TOTEM_OF_UNDYING:
+        material: TOTEM_OF_UNDYING
+        name: '&fTOTEM OF UNDYING'
+        description: '&7A life-saving totem.'
+        price: 15000
+        amount: 1
+        slot: 10
+  food:
+    display-name: 'FOOD'
+    icon: COOKED_BEEF
+    description: '&7Food and farming.'
+    items:
+      COOKED_BEEF:
+        material: COOKED_BEEF
+        name: '&fCOOKED BEEF'
+        description: '&7Cooked beef.'
+        price: 150
+        amount: 1
+        slot: 10
+  blocks:
+    display-name: 'BLOCKS'
+    icon: STONE
+    description: '&7Common blocks.'
+    items:
+      STONE:
+        material: STONE
+        name: '&fSTONE'
+        description: '&7A common building block.'
+        price: 150
+        amount: 1
+        slot: 10
+  ores:
+    display-name: 'ORES'
+    icon: REDSTONE
+    description: '&7Ores and minerals.'
+    items:
+      DIAMOND:
+        material: DIAMOND
+        name: '&fDIAMOND'
+        description: '&7A precious mineral.'
+        price: 2500
+        amount: 1
+        slot: 10
